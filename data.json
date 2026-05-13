@@ -1,0 +1,172 @@
+{
+  "pacientes": [
+    {
+      "curp": "GOMA850312HDFNRN09",
+      "nombre": "Mario González Martínez",
+      "fechaNacimiento": "1985-03-12",
+      "grupo": "general",
+      "contacto": "mario.gonzalez@email.com",
+      "vacunas": [
+        {
+          "id": 1,
+          "nombre": "Influenza",
+          "fecha": "2023-10-05",
+          "dosis": "Anual",
+          "unidad": "Centro de Salud Tlatelolco",
+          "lote": "FLU-2023-441",
+          "aplicador": "Dr. Ramírez Torres"
+        },
+        {
+          "id": 2,
+          "nombre": "Tétanos (Td)",
+          "fecha": "2021-06-18",
+          "dosis": "Refuerzo",
+          "unidad": "IMSS UMF 23",
+          "lote": "TD-2021-089",
+          "aplicador": "Dra. López Vega"
+        }
+      ],
+      "proximasDosis": [
+        { "vacuna": "Influenza", "fechaSugerida": "2024-10-01", "motivo": "Refuerzo anual" }
+      ]
+    },
+    {
+      "curp": "ROSL920715MDFDRN04",
+      "nombre": "Laura Rodríguez Solís",
+      "fechaNacimiento": "1992-07-15",
+      "grupo": "embarazada",
+      "contacto": "laura.rodriguez@email.com",
+      "vacunas": [
+        {
+          "id": 1,
+          "nombre": "Tdap",
+          "fecha": "2024-02-10",
+          "dosis": "Única (embarazo)",
+          "unidad": "Hospital General de México",
+          "lote": "TDAP-2024-220",
+          "aplicador": "Dra. Méndez Ruiz"
+        }
+      ],
+      "proximasDosis": [
+        { "vacuna": "Influenza", "fechaSugerida": "2024-09-15", "motivo": "Recomendada en embarazo" }
+      ]
+    },
+    {
+      "curp": "VEHE550101HDFLRN02",
+      "nombre": "Héctor Velázquez Hernández",
+      "fechaNacimiento": "1955-01-01",
+      "grupo": "adultoMayor",
+      "contacto": "hector.velazquez@email.com",
+      "vacunas": [
+        {
+          "id": 1,
+          "nombre": "Neumococo",
+          "fecha": "2022-03-22",
+          "dosis": "Única",
+          "unidad": "ISSSTE Clínica 1",
+          "lote": "NEUM-2022-115",
+          "aplicador": "Dr. Castro Jiménez"
+        },
+        {
+          "id": 2,
+          "nombre": "Influenza",
+          "fecha": "2023-11-02",
+          "dosis": "Anual",
+          "unidad": "ISSSTE Clínica 1",
+          "lote": "FLU-2023-512",
+          "aplicador": "Dr. Castro Jiménez"
+        },
+        {
+          "id": 3,
+          "nombre": "Herpes Zóster",
+          "fecha": "2023-05-14",
+          "dosis": "Primera dosis",
+          "unidad": "ISSSTE Clínica 1",
+          "lote": "HZ-2023-077",
+          "aplicador": "Dra. Fuentes Mora"
+        }
+      ],
+      "proximasDosis": [
+        { "vacuna": "Herpes Zóster", "fechaSugerida": "2024-05-14", "motivo": "Segunda dosis (2 meses después)" },
+        { "vacuna": "Influenza", "fechaSugerida": "2024-11-01", "motivo": "Refuerzo anual" }
+      ]
+    },
+    {
+      "curp": "PERN880520HDFRZN07",
+      "nombre": "Nurse Roberto Pérez Nava",
+      "fechaNacimiento": "1988-05-20",
+      "grupo": "personalSalud",
+      "contacto": "roberto.perez@imss.gob.mx",
+      "vacunas": [
+        {
+          "id": 1,
+          "nombre": "Hepatitis B",
+          "fecha": "2020-01-10",
+          "dosis": "Serie completa (3 dosis)",
+          "unidad": "IMSS HGZ 1",
+          "lote": "HEPB-2020-033",
+          "aplicador": "Dra. Salinas Cruz"
+        },
+        {
+          "id": 2,
+          "nombre": "Influenza",
+          "fecha": "2023-09-28",
+          "dosis": "Anual",
+          "unidad": "IMSS HGZ 1",
+          "lote": "FLU-2023-398",
+          "aplicador": "Dr. Morales Díaz"
+        },
+        {
+          "id": 3,
+          "nombre": "COVID-19",
+          "fecha": "2023-08-15",
+          "dosis": "Refuerzo bivalente",
+          "unidad": "IMSS HGZ 1",
+          "lote": "COV-2023-741",
+          "aplicador": "Dr. Morales Díaz"
+        }
+      ],
+      "proximasDosis": [
+        { "vacuna": "Influenza", "fechaSugerida": "2024-09-01", "motivo": "Refuerzo anual obligatorio" }
+      ]
+    }
+  ],
+  "alertas": [
+    {
+      "id": 1,
+      "tipo": "brote",
+      "titulo": "Alerta de brote — Influenza H3N2",
+      "descripcion": "Se han registrado casos elevados de influenza H3N2 en la CDMX y zona metropolitana. Se recomienda vacunación inmediata a grupos prioritarios.",
+      "fecha": "2024-03-10",
+      "grupos": ["adultoMayor", "embarazada", "personalSalud"],
+      "nivel": "alto"
+    },
+    {
+      "id": 2,
+      "tipo": "recordatorio",
+      "titulo": "Campaña nacional de vacunación — Neumococo",
+      "descripcion": "El IMSS e ISSSTE ofrecen vacunación gratuita contra neumococo para adultos mayores de 60 años durante todo marzo.",
+      "fecha": "2024-03-01",
+      "grupos": ["adultoMayor"],
+      "nivel": "medio"
+    },
+    {
+      "id": 3,
+      "tipo": "recordatorio",
+      "titulo": "Recordatorio — Tdap en embarazo",
+      "descripcion": "La vacuna Tdap se recomienda entre las semanas 27 y 36 de gestación para proteger al bebé contra la tosferina.",
+      "fecha": "2024-03-05",
+      "grupos": ["embarazada"],
+      "nivel": "medio"
+    },
+    {
+      "id": 4,
+      "tipo": "brote",
+      "titulo": "Alerta — Hepatitis A en zona norte",
+      "descripcion": "Incremento de casos de Hepatitis A en estados del norte. Personal de salud en contacto con pacientes debe verificar su esquema.",
+      "fecha": "2024-03-08",
+      "grupos": ["personalSalud", "general"],
+      "nivel": "alto"
+    }
+  ]
+}

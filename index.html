@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VacunAPP</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f1efe8;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ── Barra superior ── */
+    header {
+      background-color: #534ab7;
+      padding: 18px 32px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    header h1 {
+      color: white;
+      font-size: 24px;
+    }
+
+    header span {
+      color: #cecbf6;
+      font-size: 14px;
+    }
+
+    /* ── Contenido central ── */
+    main {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 40px 16px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 12px;
+      padding: 40px;
+      width: 100%;
+      max-width: 440px;
+      border: 1px solid #d3d1c7;
+    }
+
+    .card h2 {
+      font-size: 20px;
+      color: #2c2c2a;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      font-size: 14px;
+      color: #5f5e5a;
+      margin-bottom: 28px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: bold;
+      color: #3c3489;
+      margin-bottom: 6px;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid #d3d1c7;
+      border-radius: 8px;
+      font-size: 15px;
+      color: #2c2c2a;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    input[type="text"]:focus {
+      border-color: #534ab7;
+    }
+
+    button {
+      margin-top: 20px;
+      width: 100%;
+      padding: 13px;
+      background-color: #534ab7;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+
+    button:hover {
+      background-color: #3c3489;
+    }
+
+    /* ── Mensaje de error ── */
+    #error-msg {
+      display: none;
+      margin-top: 14px;
+      padding: 10px 14px;
+      background-color: #fcebeb;
+      border: 1px solid #f09595;
+      border-radius: 8px;
+      color: #791f1f;
+      font-size: 13px;
+    }
+
+    /* ── Accesos rápidos de prueba ── */
+    .demo-section {
+      margin-top: 28px;
+      padding-top: 20px;
+      border-top: 1px solid #e8e6de;
+    }
+
+    .demo-section p {
+      font-size: 12px;
+      color: #888780;
+      margin-bottom: 10px;
+    }
+
+    .demo-btn {
+      display: block;
+      width: 100%;
+      margin-top: 8px;
+      padding: 9px 14px;
+      background: #eeedfe;
+      border: 1px solid #afa9ec;
+      border-radius: 8px;
+      color: #3c3489;
+      font-size: 13px;
+      cursor: pointer;
+      text-align: left;
+      transition: background-color 0.2s;
+    }
+
+    .demo-btn:hover {
+      background-color: #d3d0f5;
+    }
+
+    /* ── Footer ── */
+    footer {
+      text-align: center;
+      padding: 16px;
+      font-size: 12px;
+      color: #888780;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>VacunAPP</h1>
+    <span>Sistema Nacional de Vacunación para Adultos</span>
+  </header>
+
+  <main>
+    <div class="card">
+      <h2>Consulta tu historial</h2>
+      <p>Ingresa tu CURP para acceder a tu esquema de vacunación.</p>
+
+      <label for="curp-input">CURP</label>
+      <input
+        type="text"
+        id="curp-input"
+        placeholder="Ej. GOMA850312HDFNRN09"
+        maxlength="18"
+        style="text-transform: uppercase;"
+      />
+
+      <button onclick="buscarPaciente()">Consultar</button>
+
+      <div id="error-msg">
+        No se encontró ningún paciente con esa CURP. Verifica e intenta de nuevo.
+      </div>
+
+      <!-- Accesos rápidos para la demo -->
+      <div class="demo-section">
+        <p>Accesos rápidos para demostración:</p>
+        <button class="demo-btn" onclick="usarCURP('GOMA850312HDFNRN09')">
+          Mario González — Adulto general
+        </button>
+        <button class="demo-btn" onclick="usarCURP('ROSL920715MDFDRN04')">
+          Laura Rodríguez — Embarazada
+        </button>
+        <button class="demo-btn" onclick="usarCURP('VEHE550101HDFLRN02')">
+          Héctor Velázquez — Adulto mayor
+        </button>
+        <button class="demo-btn" onclick="usarCURP('PERN880520HDFRZN07')">
+          Roberto Pérez — Personal de salud
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    VacunAPP &mdash; Proyecto académico &mdash; Inteligencia Artificial
+  </footer>
+
+  <script>
+    // Carga el archivo data.json y busca al paciente por CURP
+    async function buscarPaciente() {
+      const curp = document.getElementById('curp-input').value.trim().toUpperCase();
+
+      if (curp.length < 18) {
+        mostrarError();
+        return;
+      }
+
+      // fetch() lee el archivo JSON — como open() en Python
+      const respuesta = await fetch('data.json');
+      const datos = await respuesta.json();
+
+      // Busca en el arreglo de pacientes — como un filter() en Python
+      const paciente = datos.pacientes.find(p => p.curp === curp);
+
+      if (paciente) {
+        // Guarda la CURP en sessionStorage para que la siguiente página la use
+        // sessionStorage es como una variable global que vive mientras el navegador esté abierto
+        sessionStorage.setItem('curpActual', curp);
+        window.location.href = 'historial.html';
+      } else {
+        mostrarError();
+      }
+    }
+
+    function usarCURP(curp) {
+      document.getElementById('curp-input').value = curp;
+      buscarPaciente();
+    }
+
+    function mostrarError() {
+      const msg = document.getElementById('error-msg');
+      msg.style.display = 'block';
+    }
+
+    // Permite buscar presionando Enter
+    document.getElementById('curp-input').addEventListener('keydown', function(e) {
+      if (e.key === 'Enter') buscarPaciente();
+    });
+  </script>
+
+</body>
+</html>

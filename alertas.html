@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VacunAPP — Alertas</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f1efe8;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      background-color: #534ab7;
+      padding: 16px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    header h1 { color: white; font-size: 22px; }
+
+    .btn-volver {
+      background: rgba(255,255,255,0.15);
+      color: white;
+      border: 1px solid rgba(255,255,255,0.3);
+      padding: 8px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 13px;
+      text-decoration: none;
+    }
+
+    .btn-volver:hover { background: rgba(255,255,255,0.25); }
+
+    nav {
+      background: #3c3489;
+      display: flex;
+      gap: 4px;
+      padding: 0 32px;
+    }
+
+    nav a {
+      color: #cecbf6;
+      text-decoration: none;
+      font-size: 13px;
+      padding: 10px 16px;
+      border-bottom: 3px solid transparent;
+      transition: all 0.2s;
+    }
+
+    nav a:hover { color: white; }
+    nav a.activo { color: white; border-bottom-color: white; }
+
+    main { flex: 1; padding: 32px; max-width: 860px; margin: 0 auto; width: 100%; }
+
+    /* ── Encabezado de sección ── */
+    .page-header {
+      margin-bottom: 24px;
+    }
+
+    .page-header h2 { font-size: 20px; color: #2c2c2a; margin-bottom: 6px; }
+    .page-header p  { font-size: 14px; color: #5f5e5a; }
+
+    /* ── Filtros por grupo ── */
+    .filtros {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    .filtro-btn {
+      padding: 7px 16px;
+      border-radius: 20px;
+      border: 1px solid #d3d1c7;
+      background: white;
+      color: #5f5e5a;
+      font-size: 13px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .filtro-btn:hover    { border-color: #534ab7; color: #534ab7; }
+    .filtro-btn.activo   { background: #534ab7; color: white; border-color: #534ab7; }
+
+    /* ── Tarjetas de alerta ── */
+    .alertas-lista { display: flex; flex-direction: column; gap: 14px; }
+
+    .alerta-card {
+      background: white;
+      border-radius: 10px;
+      padding: 20px 22px;
+      border: 1px solid #d3d1c7;
+      border-left: 5px solid #ccc;
+      transition: opacity 0.3s;
+    }
+
+    .alerta-card.nivel-alto   { border-left-color: #e24b4a; }
+    .alerta-card.nivel-medio  { border-left-color: #ef9f27; }
+    .alerta-card.oculta       { display: none; }
+
+    .alerta-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .alerta-header h3 { font-size: 15px; color: #2c2c2a; }
+
+    .badge-nivel {
+      font-size: 11px;
+      font-weight: bold;
+      padding: 3px 10px;
+      border-radius: 20px;
+      flex-shrink: 0;
+    }
+
+    .badge-nivel.alto  { background: #fcebeb; color: #791f1f; }
+    .badge-nivel.medio { background: #faeeda; color: #412402; }
+
+    .alerta-desc  { font-size: 13px; color: #5f5e5a; line-height: 1.6; margin-bottom: 12px; }
+
+    .alerta-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .alerta-grupos { display: flex; gap: 6px; flex-wrap: wrap; }
+
+    .badge-grupo-small {
+      font-size: 11px;
+      padding: 2px 9px;
+      border-radius: 20px;
+    }
+
+    .bg-adultoMayor   { background: #faeeda; color: #633806; }
+    .bg-embarazada    { background: #fbeaf0; color: #4b1528; }
+    .bg-personalSalud { background: #e6f1fb; color: #042c53; }
+    .bg-general       { background: #e1f5ee; color: #04342c; }
+
+    .alerta-fecha { font-size: 12px; color: #888780; }
+
+    /* ── Banner de grupo detectado ── */
+    .banner-grupo {
+      background: #eeedfe;
+      border: 1px solid #afa9ec;
+      border-radius: 10px;
+      padding: 14px 18px;
+      margin-bottom: 20px;
+      font-size: 13px;
+      color: #3c3489;
+      display: none;
+    }
+
+    .banner-grupo strong { font-weight: bold; }
+
+    /* ── Sin resultados ── */
+    .sin-resultados {
+      text-align: center;
+      padding: 40px;
+      color: #888780;
+      font-size: 14px;
+      display: none;
+    }
+
+    footer {
+      text-align: center;
+      padding: 16px;
+      font-size: 12px;
+      color: #888780;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>VacunAPP</h1>
+    <a href="index.html" class="btn-volver">← Cerrar sesión</a>
+  </header>
+
+  <nav>
+    <a href="historial.html">Mi historial</a>
+    <a href="alertas.html" class="activo">Alertas</a>
+    <a href="registro.html">Registrar dosis</a>
+  </nav>
+
+  <main>
+    <div class="page-header">
+      <h2>Alertas y notificaciones</h2>
+      <p>Avisos de brotes activos y campañas de vacunación relevantes para tu perfil.</p>
+    </div>
+
+    <!-- Banner que muestra el grupo del paciente actual -->
+    <div class="banner-grupo" id="banner-grupo"></div>
+
+    <!-- Filtros -->
+    <div class="filtros">
+      <button class="filtro-btn activo" onclick="filtrar('todos', this)">Todas</button>
+      <button class="filtro-btn" onclick="filtrar('adultoMayor', this)">Adulto mayor</button>
+      <button class="filtro-btn" onclick="filtrar('embarazada', this)">Embarazada</button>
+      <button class="filtro-btn" onclick="filtrar('personalSalud', this)">Personal de salud</button>
+      <button class="filtro-btn" onclick="filtrar('general', this)">General</button>
+    </div>
+
+    <!-- Lista de alertas (se genera con JS) -->
+    <div class="alertas-lista" id="alertas-lista"></div>
+    <div class="sin-resultados" id="sin-resultados">No hay alertas para este grupo en este momento.</div>
+
+  </main>
+
+  <footer>VacunAPP &mdash; Proyecto académico &mdash; Inteligencia Artificial</footer>
+
+  <script>
+    const NOMBRES_GRUPO = {
+      general:       "Adulto general",
+      embarazada:    "Embarazada",
+      adultoMayor:   "Adulto mayor",
+      personalSalud: "Personal de salud"
+    };
+
+    // Guarda todas las alertas para poder filtrarlas sin recargar el JSON
+    let todasLasAlertas = [];
+    let grupoPaciente = null;
+
+    async function cargarAlertas() {
+      const curp = sessionStorage.getItem('curpActual');
+
+      const respuesta = await fetch('data.json');
+      const datos = await respuesta.json();
+
+      todasLasAlertas = datos.alertas;
+
+      // Si hay un paciente en sesión, detecta su grupo y muestra el banner
+      if (curp) {
+        const paciente = datos.pacientes.find(p => p.curp === curp);
+        if (paciente) {
+          grupoPaciente = paciente.grupo;
+          const banner = document.getElementById('banner-grupo');
+          banner.style.display = 'block';
+          banner.innerHTML = `
+            <strong>IA:</strong> Tu perfil fue clasificado como
+            <strong>${NOMBRES_GRUPO[grupoPaciente]}</strong>.
+            Se resaltan las alertas relevantes para tu grupo.
+          `;
+          // Aplica el filtro del grupo automáticamente
+          const btnGrupo = document.querySelector(`[onclick="filtrar('${grupoPaciente}', this)"]`);
+          if (btnGrupo) filtrar(grupoPaciente, btnGrupo);
+          return;
+        }
+      }
+
+      // Si no hay sesión activa, muestra todas las alertas
+      renderizarAlertas(todasLasAlertas);
+    }
+
+    function renderizarAlertas(alertas) {
+      const lista = document.getElementById('alertas-lista');
+      const sinResultados = document.getElementById('sin-resultados');
+      lista.innerHTML = '';
+
+      if (alertas.length === 0) {
+        sinResultados.style.display = 'block';
+        return;
+      }
+
+      sinResultados.style.display = 'none';
+
+      // Por cada alerta, construye su tarjeta HTML
+      alertas.forEach(alerta => {
+        const card = document.createElement('div');
+        card.className = `alerta-card nivel-${alerta.nivel}`;
+        card.dataset.grupos = alerta.grupos.join(',');
+
+        // Construye los badges de grupo
+        const gruposBadges = alerta.grupos.map(g =>
+          `<span class="badge-grupo-small bg-${g}">${NOMBRES_GRUPO[g] || g}</span>`
+        ).join('');
+
+        card.innerHTML = `
+          <div class="alerta-header">
+            <h3>${alerta.titulo}</h3>
+            <span class="badge-nivel ${alerta.nivel}">${alerta.nivel === 'alto' ? 'Nivel alto' : 'Nivel medio'}</span>
+          </div>
+          <p class="alerta-desc">${alerta.descripcion}</p>
+          <div class="alerta-footer">
+            <div class="alerta-grupos">${gruposBadges}</div>
+            <span class="alerta-fecha">${formatearFecha(alerta.fecha)}</span>
+          </div>
+        `;
+
+        lista.appendChild(card);
+      });
+    }
+
+    // Filtra las alertas según el grupo seleccionado
+    function filtrar(grupo, boton) {
+      // Actualiza cuál botón se ve como activo
+      document.querySelectorAll('.filtro-btn').forEach(b => b.classList.remove('activo'));
+      boton.classList.add('activo');
+
+      if (grupo === 'todos') {
+        renderizarAlertas(todasLasAlertas);
+        return;
+      }
+
+      // Filtra el arreglo — como list comprehension en Python
+      const filtradas = todasLasAlertas.filter(a => a.grupos.includes(grupo));
+      renderizarAlertas(filtradas);
+    }
+
+    function formatearFecha(fechaStr) {
+      const fecha = new Date(fechaStr + 'T12:00:00');
+      return fecha.toLocaleDateString('es-MX', { day: 'numeric', month: 'long', year: 'numeric' });
+    }
+
+    cargarAlertas();
+  </script>
+
+</body>
+</html>

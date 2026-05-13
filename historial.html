@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VacunAPP — Historial</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f1efe8;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ── Barra superior ── */
+    header {
+      background-color: #534ab7;
+      padding: 16px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    header h1 { color: white; font-size: 22px; }
+
+    .btn-volver {
+      background: rgba(255,255,255,0.15);
+      color: white;
+      border: 1px solid rgba(255,255,255,0.3);
+      padding: 8px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 13px;
+      text-decoration: none;
+    }
+
+    .btn-volver:hover { background: rgba(255,255,255,0.25); }
+
+    /* ── Navegación entre pantallas ── */
+    nav {
+      background: #3c3489;
+      display: flex;
+      gap: 4px;
+      padding: 0 32px;
+    }
+
+    nav a {
+      color: #cecbf6;
+      text-decoration: none;
+      font-size: 13px;
+      padding: 10px 16px;
+      border-bottom: 3px solid transparent;
+      transition: all 0.2s;
+    }
+
+    nav a:hover { color: white; }
+    nav a.activo { color: white; border-bottom-color: white; }
+
+    /* ── Contenido ── */
+    main { flex: 1; padding: 32px; max-width: 860px; margin: 0 auto; width: 100%; }
+
+    /* ── Tarjeta de perfil ── */
+    .perfil {
+      background: white;
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 24px;
+      border: 1px solid #d3d1c7;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .perfil-icono {
+      width: 56px;
+      height: 56px;
+      background: #eeedfe;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      flex-shrink: 0;
+    }
+
+    .perfil-info h2 { font-size: 18px; color: #2c2c2a; margin-bottom: 4px; }
+    .perfil-info p  { font-size: 13px; color: #5f5e5a; }
+
+    .badge-grupo {
+      margin-left: auto;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: bold;
+      flex-shrink: 0;
+    }
+
+    .grupo-general       { background: #e1f5ee; color: #085041; }
+    .grupo-embarazada    { background: #fbeaf0; color: #4b1528; }
+    .grupo-adultoMayor   { background: #faeeda; color: #412402; }
+    .grupo-personalSalud { background: #e6f1fb; color: #042c53; }
+
+    /* ── Secciones ── */
+    .seccion-titulo {
+      font-size: 14px;
+      font-weight: bold;
+      color: #534ab7;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid #eeedfe;
+    }
+
+    /* ── Tarjetas de vacuna ── */
+    .vacunas-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 14px;
+      margin-bottom: 32px;
+    }
+
+    .vacuna-card {
+      background: white;
+      border-radius: 10px;
+      padding: 18px;
+      border: 1px solid #d3d1c7;
+      border-left: 4px solid #1d9e75;
+    }
+
+    .vacuna-card h3 { font-size: 15px; color: #2c2c2a; margin-bottom: 10px; }
+
+    .vacuna-detalle {
+      font-size: 12px;
+      color: #5f5e5a;
+      margin-bottom: 4px;
+      display: flex;
+      gap: 6px;
+    }
+
+    .vacuna-detalle span:first-child {
+      font-weight: bold;
+      color: #444441;
+      min-width: 70px;
+    }
+
+    .vacuna-fecha {
+      margin-top: 10px;
+      font-size: 11px;
+      color: #888780;
+    }
+
+    /* ── Próximas dosis ── */
+    .proximas-lista { display: flex; flex-direction: column; gap: 10px; }
+
+    .proxima-card {
+      background: white;
+      border-radius: 10px;
+      padding: 16px 18px;
+      border: 1px solid #d3d1c7;
+      border-left: 4px solid #ef9f27;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .proxima-card h3 { font-size: 14px; color: #2c2c2a; margin-bottom: 4px; }
+    .proxima-card p  { font-size: 12px; color: #5f5e5a; }
+
+    .proxima-fecha {
+      font-size: 12px;
+      font-weight: bold;
+      color: #854f0b;
+      text-align: right;
+      flex-shrink: 0;
+      margin-left: 16px;
+    }
+
+    /* ── Botones de acción ── */
+    .acciones {
+      display: flex;
+      gap: 12px;
+      margin-top: 32px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primario {
+      padding: 11px 22px;
+      background: #534ab7;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 14px;
+      cursor: pointer;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .btn-primario:hover { background: #3c3489; }
+
+    .btn-secundario {
+      padding: 11px 22px;
+      background: white;
+      color: #534ab7;
+      border: 1px solid #534ab7;
+      border-radius: 8px;
+      font-size: 14px;
+      cursor: pointer;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .btn-secundario:hover { background: #eeedfe; }
+
+    footer {
+      text-align: center;
+      padding: 16px;
+      font-size: 12px;
+      color: #888780;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>VacunAPP</h1>
+    <a href="index.html" class="btn-volver">← Cerrar sesión</a>
+  </header>
+
+  <nav>
+    <a href="historial.html" class="activo">Mi historial</a>
+    <a href="alertas.html">Alertas</a>
+    <a href="registro.html">Registrar dosis</a>
+  </nav>
+
+  <main>
+    <!-- Perfil del paciente (se llena con JS) -->
+    <div class="perfil" id="perfil">
+      <div class="perfil-icono">👤</div>
+      <div class="perfil-info">
+        <h2 id="nombre-paciente">Cargando...</h2>
+        <p id="curp-paciente"></p>
+        <p id="fecha-nacimiento"></p>
+      </div>
+      <span class="badge-grupo" id="badge-grupo"></span>
+    </div>
+
+    <!-- Vacunas aplicadas -->
+    <div class="seccion-titulo">Vacunas aplicadas</div>
+    <div class="vacunas-grid" id="vacunas-grid">
+      <!-- Se genera con JS -->
+    </div>
+
+    <!-- Próximas dosis -->
+    <div class="seccion-titulo">Próximas dosis recomendadas</div>
+    <div class="proximas-lista" id="proximas-lista">
+      <!-- Se genera con JS -->
+    </div>
+
+    <div class="acciones">
+      <a href="alertas.html" class="btn-primario">Ver alertas</a>
+      <a href="registro.html" class="btn-secundario">Registrar nueva dosis</a>
+    </div>
+  </main>
+
+  <footer>VacunAPP &mdash; Proyecto académico &mdash; Inteligencia Artificial</footer>
+
+  <script>
+    // Nombres legibles para cada grupo de riesgo
+    const NOMBRES_GRUPO = {
+      general:       "Adulto general",
+      embarazada:    "Embarazada",
+      adultoMayor:   "Adulto mayor",
+      personalSalud: "Personal de salud"
+    };
+
+    // Función principal: carga los datos y construye la página
+    async function cargarHistorial() {
+      // Recupera la CURP que guardamos en index.html
+      const curp = sessionStorage.getItem('curpActual');
+
+      // Si no hay CURP (alguien entró directo a esta URL), regresa al inicio
+      if (!curp) {
+        window.location.href = 'index.html';
+        return;
+      }
+
+      // Lee el JSON — igual que en index.html
+      const respuesta = await fetch('data.json');
+      const datos = await respuesta.json();
+      const paciente = datos.pacientes.find(p => p.curp === curp);
+
+      if (!paciente) {
+        window.location.href = 'index.html';
+        return;
+      }
+
+      // ── Llena el perfil ──
+      document.getElementById('nombre-paciente').textContent = paciente.nombre;
+      document.getElementById('curp-paciente').textContent   = 'CURP: ' + paciente.curp;
+      document.getElementById('fecha-nacimiento').textContent =
+        'Fecha de nacimiento: ' + formatearFecha(paciente.fechaNacimiento);
+
+      const badge = document.getElementById('badge-grupo');
+      badge.textContent = NOMBRES_GRUPO[paciente.grupo] || paciente.grupo;
+      badge.classList.add('grupo-' + paciente.grupo);
+
+      // ── Genera las tarjetas de vacunas ──
+      const grid = document.getElementById('vacunas-grid');
+
+      // Esto es como un for loop: por cada vacuna, crea una tarjeta HTML
+      paciente.vacunas.forEach(vacuna => {
+        const card = document.createElement('div');
+        card.className = 'vacuna-card';
+        card.innerHTML = `
+          <h3>${vacuna.nombre}</h3>
+          <div class="vacuna-detalle"><span>Dosis:</span><span>${vacuna.dosis}</span></div>
+          <div class="vacuna-detalle"><span>Unidad:</span><span>${vacuna.unidad}</span></div>
+          <div class="vacuna-detalle"><span>Lote:</span><span>${vacuna.lote}</span></div>
+          <div class="vacuna-detalle"><span>Aplicador:</span><span>${vacuna.aplicador}</span></div>
+          <div class="vacuna-fecha">Aplicada el ${formatearFecha(vacuna.fecha)}</div>
+        `;
+        grid.appendChild(card);
+      });
+
+      // ── Genera las tarjetas de próximas dosis ──
+      const lista = document.getElementById('proximas-lista');
+
+      paciente.proximasDosis.forEach(proxima => {
+        const card = document.createElement('div');
+        card.className = 'proxima-card';
+        card.innerHTML = `
+          <div>
+            <h3>${proxima.vacuna}</h3>
+            <p>${proxima.motivo}</p>
+          </div>
+          <div class="proxima-fecha">${formatearFecha(proxima.fechaSugerida)}</div>
+        `;
+        lista.appendChild(card);
+      });
+    }
+
+    // Convierte "2024-03-10" a "10 de marzo de 2024"
+    function formatearFecha(fechaStr) {
+      const fecha = new Date(fechaStr + 'T12:00:00');
+      return fecha.toLocaleDateString('es-MX', { day: 'numeric', month: 'long', year: 'numeric' });
+    }
+
+    // Ejecuta todo al cargar la página
+    cargarHistorial();
+  </script>
+
+</body>
+</html>
